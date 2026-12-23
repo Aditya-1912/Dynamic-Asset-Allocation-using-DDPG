@@ -1,0 +1,116 @@
+Parameter       Value
+--------------  --------
+Benchmark       NIFTY 50
+Risk-Free Rate  0.0%
+Periods/Year    252
+Compounded      Yes
+Match Dates     Yes
+
+
+                           NIFTY 50    DDPG
+-------------------------  ----------  ----------
+Start Period               2024-03-13  2024-03-13
+End Period                 2026-02-27  2026-02-27
+Risk-Free Rate             0.0%        0.0%
+Time in Market             100.0%      100.0%
+
+Cumulative Return          12.73%      -14.37%
+CAGR﹪                     6.41%       -7.73%
+
+Sharpe                     0.54        -0.2
+Prob. Sharpe Ratio         77.28%      38.86%
+Smart Sharpe               0.53        -0.2
+Sortino                    0.78        -0.29
+Smart Sortino              0.76        -0.28
+Sortino/√2                 0.55        -0.2
+Smart Sortino/√2           0.54        -0.2
+Omega                      1.1         0.96
+
+Max Drawdown               -15.77%     -34.28%
+Max DD Date                2025-03-04  2026-02-24
+Max DD Period Start        2024-09-27  2024-12-16
+Max DD Period End          2026-01-01  2026-02-27
+Longest DD Days            462         439
+Volatility (ann.)          12.98%      24.6%
+R^2                        0.23        0.23
+Information Ratio          -0.04       -0.04
+Calmar                     0.41        -0.23
+Skew                       -0.43       -0.01
+Kurtosis                   7.7         3.36
+Ulcer Performance Index    2.08        -0.87
+Risk-Adjusted Return       6.41%       -7.73%
+Risk-Return Ratio          0.03        -0.01
+
+Avg. Return                0.03%       -0.02%
+Avg. Win                   0.67%       1.23%
+Avg. Loss                  -0.65%      -1.23%
+Win/Loss Ratio             1.03        1.0
+Profit Ratio               0.95        0.98
+
+Expected Daily %           0.02%       -0.03%
+Expected Monthly %         0.5%        -0.64%
+Expected Yearly %          4.07%       -5.04%
+Kelly Criterion            5.03%       -0.45%
+Risk of Ruin               0.0%        0.0%
+Daily Value-at-Risk        -1.32%      -2.57%
+Expected Shortfall (cVaR)  -1.86%      -3.74%
+
+Max Consecutive Wins       14          9
+Max Consecutive Losses     10          8
+Gain/Pain Ratio            0.1         -0.04
+Gain/Pain (1M)             0.58        -0.13
+
+Payoff Ratio               1.03        1.0
+Profit Factor              1.1         0.96
+Common Sense Ratio         1.1         0.92
+CPC Index                  0.59        0.48
+Tail Ratio                 1.0         0.95
+Outlier Win Ratio          3.84        3.66
+Outlier Loss Ratio         2.93        3.83
+
+MTD                        -0.56%      -20.74%
+3M                         -3.92%      -16.54%
+6M                         1.89%       -13.68%
+YTD                        -3.64%      -19.5%
+1Y                         11.67%      -24.23%
+3Y (ann.)                  6.41%       -7.73%
+5Y (ann.)                  6.41%       -7.73%
+10Y (ann.)                 6.41%       -7.73%
+All-time (ann.)            6.41%       -7.73%
+
+Best Day                   3.82%       7.91%
+Worst Day                  -5.93%      -7.25%
+Best Month                 6.57%       19.2%
+Worst Month                -6.22%      -20.74%
+Best Year                  10.51%      20.18%
+Worst Year                 -3.64%      -19.5%
+
+Avg. Drawdown              -2.08%      -6.15%
+Avg. Drawdown Days         31          57
+Recovery Factor            0.86        0.28
+Ulcer Index                0.06        0.17
+Serenity Index             0.14        -0.03
+
+Avg. Up Month              3.26%       7.48%
+Avg. Down Month            -2.51%      -7.39%
+Win Days %                 51.75%      49.69%
+Win Month %                50.0%       50.0%
+Win Quarter %              44.44%      55.56%
+Win Year %                 66.67%      33.33%
+
+Beta                       -           0.91
+Alpha                      -           -0.11
+Correlation                -           47.91%
+Treynor Ratio              -           -15.82%
+
+
+
+[Worst 5 Drawdowns]
+
+    Start       Valley      End           Days    Max Drawdown    99% Max Drawdown
+--  ----------  ----------  ----------  ------  --------------  ------------------
+ 1  2024-12-16  2026-02-24  2026-02-27     439          -34.28              -33.01
+ 2  2024-03-15  2024-04-19  2024-07-01     109          -14.61              -14.42
+ 3  2024-10-18  2024-11-05  2024-12-09      53           -9.85               -9.69
+ 4  2024-07-29  2024-08-08  2024-08-21      24           -7.22               -6.80
+ 5  2024-09-03  2024-09-30  2024-10-16      44           -4.52               -3.68

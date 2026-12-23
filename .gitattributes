@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.ipynb -text
+results/*.csv -text
+results/*.json -text
+*.png binary
+*.pdf binary
+*.zip binary

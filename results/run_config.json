@@ -1,0 +1,32 @@
+{
+  "tickers": [
+    "RELIANCE.NS",
+    "HDFCBANK.NS",
+    "INFY.NS",
+    "SUNPHARMA.NS",
+    "ITC.NS"
+  ],
+  "benchmark": "^NSEI",
+  "seed": 42,
+  "train_start": "2007-09-17",
+  "test_start": "2024-03-12",
+  "test_end_exclusive": "2026-02-28",
+  "model": "DDPG",
+  "timesteps": 5000,
+  "initial_balance": 10000,
+  "training_feature": "Min-max scaled adjusted closing prices",
+  "evaluation": "One raw action after reset, fixed across all test prices",
+  "versions": {
+    "yfinance": "0.2.66",
+    "pandas": "2.2.3",
+    "numpy": "2.4.6",
+    "scikit-learn": "1.6.1",
+    "gym": "0.25.2",
+    "gymnasium": "1.2.3",
+    "shimmy": "2.0.0",
+    "stable-baselines3": "2.7.1",
+    "torch": "2.14.1+cpu",
+    "quantstats": "0.0.81",
+    "matplotlib": "3.10.0"
+  }
+}
