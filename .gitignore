@@ -20,3 +20,4 @@ ddpg_results/
 *.log
 
 !results/ddpg_five_stocks.zip
+!results/ddpg_results.zip

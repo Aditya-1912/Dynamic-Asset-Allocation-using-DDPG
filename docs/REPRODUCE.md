@@ -45,6 +45,8 @@ The environment logs at 1,000-step intervals and at episode boundaries. A reset 
 
 ### If the ZIP is missing
 
+For the recorded study, download the [original ten-file export](../results/ddpg_results.zip) directly from this repository. For a fresh run, use the steps below to recover your own output.
+
 Check for the message `Saved 10 files in ddpg_results.zip`. If the runtime still has the files, rerun Cell 52. In a new Colab cell use
 
 ```python

@@ -4,6 +4,8 @@
 
 The notebook recorded 487 common closes from **12 March 2024 through 27 February 2026**. Each series starts at one. The first return uses the change between the first two closes, leaving 486 observations.
 
+Download the [original Colab export](ddpg_results.zip) for all ten files listed below and in the notebook figures section. The [model checkpoint](ddpg_five_stocks.zip) is also available separately. The QuantStats diagnostics come from Cell 50 of the [executed notebook](../notebooks/Executed.ipynb).
+
 | Data | Interpretation |
 |---|---|
 | [performance.csv](performance.csv) | Three portfolios × four headline metrics. Percentage columns use 100 for 100%. |

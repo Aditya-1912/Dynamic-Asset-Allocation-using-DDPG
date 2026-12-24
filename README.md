@@ -4,6 +4,8 @@
 
 [Study brief (PDF)](reports/DDPG-Study.pdf) · [Technical report](docs/REPORT.md) · [Executed notebook](notebooks/Executed.ipynb) · [Results gallery](results/README.md) · [Interview guide (PDF)](reports/Interview-Guide.pdf)
 
+**Downloads** · [Full repository (ZIP)](https://github.com/Aditya-1912/Dynamic-Asset-Allocation-using-DDPG/archive/refs/heads/main.zip) · [Original Colab results (ZIP)](results/ddpg_results.zip) · [Trained DDPG model (ZIP)](results/ddpg_five_stocks.zip)
+
 **How did a five-stock portfolio end up behaving like a single-stock investment?** A Deep Deterministic Policy Gradient (DDPG) agent produced a portfolio with **99.84% of its starting value in Infosys**. It led both benchmarks by December 2024. Fourteen months later, an initial 100 was worth **85.63**, against **112.73** in the NIFTY 50.
 
 **When does the agent choose the allocation?** During training it can change allocations at every step. For the historical test, the notebook asks the trained agent for one action and holds the resulting basket. The results measure that single decision.
@@ -484,7 +486,7 @@ print(f"DDPG beat both benchmarks in {wins.sum()} of {len(monthly)} months.")
 
 ### 25. Preserve the evidence
 
-**Cell 52.** The notebook creates `ddpg_results.zip` containing five CSVs, three PNGs, the run configuration and the model checkpoint. The executed notebook preserves the additional QuantStats output. The repository makes each file accessible separately.
+**Cell 52.** The notebook creates [`ddpg_results.zip`](results/ddpg_results.zip) containing five CSVs, three PNGs, the run configuration and the model checkpoint. The executed notebook preserves the additional QuantStats output. The repository makes each file accessible separately.
 
 | To investigate | Start here | Supporting evidence |
 |:---|:---|:---|
@@ -493,7 +495,7 @@ print(f"DDPG beat both benchmarks in {wins.sum()} of {len(monthly)} months.")
 | Performance and risk | [Three-portfolio comparison](results/performance.csv) | [Growth factors](results/growth.csv) · [Returns](results/returns.csv) |
 | Training and inference | [Executed notebook](notebooks/Executed.ipynb) | [Configuration](results/run_config.json) · [Model archive](results/ddpg_five_stocks.zip) |
 | Diagnostics | [Results index and 17 notebook figures](results/README.md) | [QuantStats table](results/quantstats/metrics.txt) |
-| Reproducibility | [Verification record](docs/AUDIT.md) | [27 file checksums](SHA256SUMS) · [Verification code](portfolio/verify.py) |
+| Reproducibility | [Verification record](docs/AUDIT.md) | [28 file checksums](SHA256SUMS) · [Verification code](portfolio/verify.py) |
 
 The offline verifier recomputes the 12 headline metrics from the saved series and checks the notebooks, exported files and checkpoint metadata. The export omits the original quote snapshot and fitted scaler. Those omissions limit exact reconstruction from a new data download, even with the same seed.
 

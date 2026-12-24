@@ -16,7 +16,7 @@ The reference is the five-stock Colab execution with seed 42. The earlier mixed-
 | Growth and returns | The largest absolute discrepancy between successive growth ratios minus one and the daily CSV is below 1e−12 in decimal units. |
 | Headline table | Independent pandas calculations agree with all 12 exported metrics to within 1e−8. Cell 48 agrees at the displayed precision. |
 | QuantStats | The 14 diagnostic PNGs are byte-for-byte copies of the images stored in Cell 50. The metrics text comes from the same output. |
-| Archive | [SHA256SUMS](../SHA256SUMS) covers two notebooks, ten exported files, the QuantStats text and 14 extracted figures. |
+| Archive | [SHA256SUMS](../SHA256SUMS) covers 28 files including both notebooks, the [original Colab ZIP](../results/ddpg_results.zip), its ten individual files, the QuantStats text and 14 extracted figures. |
 
 ## Independent calculations
 
