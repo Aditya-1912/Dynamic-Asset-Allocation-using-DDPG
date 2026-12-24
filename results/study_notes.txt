@@ -1,0 +1,8 @@
+weekly_allocation | 50000 transitions per fit | 3 seeds
+Main performance uses average target weights. Each individual seed trades its own account.
+Stock strategies pay the configured fee per unit bought or sold, including first entry.
+The NIFTY 50 price index is gross. Adjusted stock prices can reflect distributions.
+The historical period has been examined before. No model selection uses that window.
+Returns and drawdowns in the daily CSVs are fractions. Summary returns are percentages.
+Target and before columns in execution_log.csv are fractions. Fees are per 100 starting units.
+Original CSVs refer to the prior fixed-action protocol. The notebook contains all source code.

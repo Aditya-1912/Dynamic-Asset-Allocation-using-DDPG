@@ -1,0 +1,83 @@
+{
+  "mode": "weekly_allocation",
+  "snapshot_sha256": "99fd2efe6eb33ba77a5ad1a7360a03e42e188fa546218c13dadb1957c5b6d3e6",
+  "algorithms": [
+    "DDPG",
+    "SAC",
+    "PPO"
+  ],
+  "seeds": [
+    42,
+    73,
+    101
+  ],
+  "tickers": [
+    "RELIANCE.NS",
+    "HDFCBANK.NS",
+    "INFY.NS",
+    "SUNPHARMA.NS",
+    "ITC.NS"
+  ],
+  "target_cap": 0.3,
+  "fee_bps_per_traded_unit": 10.0,
+  "steps_per_fit": 50000,
+  "n_env": 10,
+  "episode_weeks": 104,
+  "hidden_layers": [
+    64,
+    64
+  ],
+  "features": [
+    "log returns 1/5/21/63 sessions",
+    "21-session volatility",
+    "current weights"
+  ],
+  "signal": "previous observed close",
+  "execution": "first observed close of each week and first window close",
+  "reward": "100 * log of holding-period growth after costs",
+  "ensemble": "mean proposed weights",
+  "initial_state": "cash",
+  "final_state": "mark to market",
+  "sharpe_rf": 0,
+  "annual_sessions": 252,
+  "optimizer": {
+    "lr": 0.0003,
+    "gamma": 0.99,
+    "replay_warmup": 500,
+    "replay_batch": 128,
+    "tau": 0.005,
+    "ddpg_noise": 0.15,
+    "sac_entropy": "auto",
+    "ppo_steps": 100,
+    "ppo_epochs": 5,
+    "ppo_batch": 250
+  },
+  "windows": {
+    "validation_1": {
+      "fit_end": "2017-12-29",
+      "start": "2018-01-01",
+      "end": "2020-12-31",
+      "decisions": 157
+    },
+    "validation_2": {
+      "fit_end": "2020-12-31",
+      "start": "2021-01-01",
+      "end": "2024-03-11",
+      "decisions": 167
+    },
+    "historical": {
+      "fit_end": "2024-03-11",
+      "start": "2024-03-12",
+      "end": "2026-02-27",
+      "decisions": 103
+    }
+  },
+  "versions": {
+    "python": "3.12.14",
+    "sb3": "2.7.1",
+    "gymnasium": "1.2.3",
+    "torch": "2.8.0+cpu",
+    "pandas": "2.2.3",
+    "numpy": "2.3.5"
+  }
+}

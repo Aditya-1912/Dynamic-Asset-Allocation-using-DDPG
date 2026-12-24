@@ -1,9 +1,9 @@
-# Optional local alternative to the standalone Colab notebook
+# Optional local training environment. Python 3.12, CPU.
 jupyterlab>=4.3,<5
-yfinance>=0.2.66,<2
+ipykernel>=6
 stable-baselines3==2.7.1
-gym==0.25.2
-shimmy==2.0.0
-quantstats==0.0.81
-pandas>=2.2,<3
-scikit-learn>=1.4
+gymnasium==1.2.3
+torch==2.8.0
+pandas==2.2.3
+numpy==2.3.5
+matplotlib==3.10.8

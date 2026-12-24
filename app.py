@@ -1,130 +1,117 @@
-"""Offline dashboard for the archived five-stock experiment."""
+"""Explore the saved weekly portfolios without downloading quotes or loading models."""
+
+import json
 
 import altair as alt
 import pandas as pd
 import streamlit as st
 
 from portfolio.analysis import (
-    ROOT, RESULTS, SERIES, drawdowns, metrics, period_returns, read_study, worst_drawdown,
+    ALGOS, INDEX, RESULTS, RETURN, ROOT, STOCKS, TARGETS, TICKERS, WINDOWS,
+    drawdowns, metrics, period_returns, read_curve, slice_year,
 )
 
-st.set_page_config(page_title="DDPG · Portfolio study", layout="wide")
+st.set_page_config(page_title="Weekly equity allocation", layout="wide")
 st.html("""
 <style>
-.block-container {max-width:1220px; padding-top:3.4rem; padding-bottom:2rem}
+.block-container {max-width:1210px;padding-top:3.7rem;padding-bottom:2rem}
 h1 {letter-spacing:-.035em;line-height:1.15}
 .kicker {color:#08796f;letter-spacing:.15em;font-size:.76rem;font-weight:700}
-.stat {border-top:2px solid #ccdadd; padding:12px 0}
+.stat {border-top:2px solid #ccdadd; padding:9px 0}
 .stat b {font-size:clamp(1.35rem,2.3vw,2.1rem);letter-spacing:-.04em;display:block}
 .stat span {font-size:.88rem;color:#53697a}
 </style>""")
-try:
-    study = read_study()
-except (ValueError, OSError) as exc:
-    st.error(f"Could not validate the saved study. {exc}")
-    st.stop()
-
-st.html('<div class="kicker">EQUITY RESEARCH &nbsp; / &nbsp; INDIA &nbsp; · &nbsp; FIVE NSE STOCKS</div>')
-st.title("DDPG portfolio study")
-st.write("One action after training set the coefficients for the entire test. "
-         "Infosys represented **99.84%** of starting value.")
-
-performance, weights, evidence = st.tabs(["Performance", "Concentration", "Run details"])
-with performance:
+COLORS = ["#00786E", "#7247B4", "#C74A20", "#2671AC", "#708296", "#142E48"]
+st.html('<div class="kicker">INDIA &nbsp; / &nbsp; WEEKLY PORTFOLIOS &nbsp; · &nbsp; FIVE NSE EQUITIES</div>')
+st.title("Dynamic asset allocation")
+st.write("**PPO gained 6.92%** from March 2024 to February 2026, ahead of weekly equal weights "
+         "by 4.75 percentage points and behind the NIFTY 50 by 5.81 points.")
+perf, weights, checks, files = st.tabs(["Performance", "Weekly weights", "Validation & costs", "Study files"])
+growth = read_curve()
+with perf:
     left, right = st.columns([3, 2])
-    window = left.radio("Return window", ["Full test", "2024", "2025", "2026"],
-                        horizontal=True, help="Partial calendar years at both ends.")
+    period = left.radio("Historical window", ["Full period", "2024", "2025", "2026"], horizontal=True)
     view = right.radio("Chart", ["Growth", "Drawdown"], horizontal=True)
-    levels = study.growth
-    if window != "Full test":
-        selected = levels[levels.index.year == int(window)]
-        # A year's first return starts at the preceding close.
-        start = max(0, levels.index.get_loc(selected.index[0]) - 1)
-        levels = levels.loc[levels.index[start]:selected.index[-1]]
-    levels = levels / levels.iloc[0]
+    levels = slice_year(growth, period)
     table = metrics(levels)
-    gap = table.iloc[0, 0] - table.iloc[1, 0]
-    tiles = [
-        ("DDPG return", f"{table.iloc[0, 0]:+.2f}%", "#00786d"),
-        ("NIFTY 50 return", f"{table.iloc[1, 0]:+.2f}%", "#1b4267"),
-        ("Equal-weight return", f"{table.iloc[2, 0]:+.2f}%", "#a55517"),
-        ("DDPG minus NIFTY 50", f"{gap:+.2f} pp", "#243c50"),
-    ]
-    for col, (label, value, color) in zip(st.columns(4), tiles):
-        col.html(f'<div class="stat" style="border-color:{color}"><span>{label}</span>'
-                 f'<b style="color:{color}">{value}</b></div>')
-    st.caption(f"{levels.index[0]:%d %b %Y} – {levels.index[-1]:%d %b %Y}  ·  "
-               f"{len(levels)-1} returns  ·  Each window starts at 100 and resets its peak.")
-    values = levels * 100 if view == "Growth" else drawdowns(levels) * 100
-    title = "Value of 100" if view == "Growth" else "Below peak (%)"
-    data = values.reset_index().melt("Date", var_name="Series", value_name="Value")
-    line = alt.Chart(data).mark_line(strokeWidth=2.4).encode(
-        x=alt.X("Date:T", title=None, axis=alt.Axis(format="%b %y", tickCount=7)),
-        y=alt.Y("Value:Q", title=title, scale=alt.Scale(zero=False)),
-        color=alt.Color("Series:N", scale=alt.Scale(
-            domain=SERIES, range=["#00786d", "#1b4267", "#b35b15"]),
-            legend=alt.Legend(orient="top", title=None)),
-        strokeDash=alt.StrokeDash("Series:N", sort=SERIES, legend=None),
-        tooltip=[alt.Tooltip("Date:T", format="%d %b %Y"), "Series:N",
-                 alt.Tooltip("Value:Q", title=title, format=".2f")],
-    )
-    st.altair_chart(line.properties(height=310), theme=None, width="stretch")
-    peak, valley, recovered = worst_drawdown(levels["DDPG"])
-    recovery = f"recovered on {recovered:%d %b %Y}" if recovered is not None else "unrecovered at window end"
-    st.markdown(f"**DDPG drawdown {table.iloc[0, 3]:.2f}%** from {peak:%d %b %Y} "
-                f"to {valley:%d %b %Y}, {recovery}.")
-    st.dataframe(table.style.format(precision=3), width="stretch")
-    st.caption("252 sessions per year · zero risk-free rate · pp = percentage points. "
-               "The 2024 and 2026 windows cover partial years.")
-    with st.expander("Compare calendar periods"):
-        st.dataframe(period_returns(study.growth).style.format("{:+.2f}%"), width="stretch")
-        st.write("The portfolio led through December 2024. It then lost 11.49% in 2025 "
-                 "and 19.50% from the 2025 year-end through 27 February 2026.")
-    st.download_button("Download this comparison", table.to_csv(),
-                       file_name=f"performance-{window.replace(' ', '-')}.csv", mime="text/csv")
-
+    for slot, name, color in zip(st.columns(len(table)), table.index, COLORS):
+        slot.html(f'<div class="stat" style="border-color:{color}"><span>{name}</span>'
+                  f'<b style="color:{color}">{table.loc[name, RETURN]:+.2f}%</b></div>')
+    plotted = levels * 100 if view == "Growth" else 100 * drawdowns(levels)
+    frame = plotted.reset_index().melt("Date", var_name="Portfolio", value_name="Value")
+    chart = alt.Chart(frame).mark_line(strokeWidth=2).encode(
+        x=alt.X("Date:T", title=None),
+        y=alt.Y("Value:Q", title="Growth of 100" if view == "Growth" else "Drawdown (%)",
+                scale=alt.Scale(zero=False)),
+        color=alt.Color("Portfolio:N", scale=alt.Scale(domain=list(table.index), range=COLORS),
+                        legend=None),
+        strokeDash=alt.condition(alt.FieldOneOfPredicate(field="Portfolio", oneOf=ALGOS),
+                                 alt.value([1, 0]), alt.value([5, 3])),
+        tooltip=[alt.Tooltip("Date:T", format="%d %b %Y"), "Portfolio:N",
+                 alt.Tooltip("Value:Q", format=".2f")])
+    st.altair_chart(chart.properties(height=285), width="stretch", theme=None)
+    st.caption(f"{levels.index[0]:%d %b %Y} – {levels.index[-1]:%d %b %Y} · "
+               f"{len(levels)-1} returns · Dashed lines show benchmarks. The NIFTY 50 is a gross price index. "
+               "Annual views begin at the previous year-end when available.")
+    st.dataframe(table.style.format("{:.3f}"), width="stretch")
+    st.download_button("Download comparison", table.to_csv(), f"comparison-{period}.csv", "text/csv")
+    with st.expander("Calendar returns (%)"):
+        st.dataframe(period_returns(growth).round(2), width="stretch")
 with weights:
-    st.subheader("Five inputs, one dominant holding")
-    st.write("The starting value of each position depends on its raw action and its first "
-             "adjusted close. Equal weight gives each company 20% of capital on day one.")
-    capital = study.allocation["Starting value share (%)"]
-    frame = pd.DataFrame({"DDPG": capital, "Equal weight": 100 / len(capital)})
-    long = frame.reset_index().melt("Ticker", var_name="Portfolio", value_name="Share")
-    bar = alt.Chart(long).mark_bar(cornerRadiusEnd=3).encode(
-        x=alt.X("Share:Q", title="Share of starting value (%)", scale=alt.Scale(domain=[0, 100])),
-        y=alt.Y("Ticker:N", title=None, sort=capital.sort_values(ascending=False).index.tolist()),
-        yOffset="Portfolio:N",
-        color=alt.Color("Portfolio:N", scale=alt.Scale(range=["#00786d", "#b35b15"]),
+    selected = st.radio("Combined portfolio", ["PPO", "SAC", "DDPG"], horizontal=True)
+    log = pd.read_csv(RESULTS/"execution_log.csv", parse_dates=["execution_date"])
+    ledger = log[(log.window == "historical") & (log.seed == "combined") &
+                 (log.strategy == selected)].set_index("execution_date")
+    w = ledger[TARGETS].copy()
+    w.columns = [t.split(".")[0] for t in TICKERS]
+    avg_trade = ledger.traded_fraction.iloc[1:].mean()
+    st.subheader(f"{selected} · {len(w)} weekly targets")
+    st.write(f"Average traded value after entry was **{avg_trade:.2%}** of the portfolio. "
+             "The 30% limit applies at execution. Weights drift until the next trade.")
+    tidy = w.reset_index().melt("execution_date", var_name="Stock", value_name="Weight")
+    area = alt.Chart(tidy).mark_area(interpolate="step-after").encode(
+        x=alt.X("execution_date:T", title=None),
+        y=alt.Y("Weight:Q", stack="zero", title="Target weight", axis=alt.Axis(format=".0%")),
+        color=alt.Color("Stock:N", scale=alt.Scale(domain=list(w.columns),
+                        range=["#153E5C","#2678AB","#078679","#E0AF42","#AE5639"]),
                         legend=alt.Legend(orient="top", title=None)),
-        tooltip=["Ticker:N", "Portfolio:N", alt.Tooltip("Share:Q", format=".6f")],
-    )
-    st.altair_chart(bar.properties(height=270), theme=None, width="stretch")
-    st.dataframe(study.allocation.style.format(precision=8), width="stretch")
-    st.caption("Normalized action shares describe the model output. Value shares include prices.")
-    st.markdown(f"**Effective number of holdings**  {1 / (capital / 100).pow(2).sum():.3f} "
-                "out of 5. This is the reciprocal of the sum of squared starting value fractions.")
-    st.download_button("Download allocation", (RESULTS / "allocation.csv").read_bytes(),
-                       file_name="allocation.csv", mime="text/csv")
-
-with evidence:
-    st.subheader("How the run works")
-    st.markdown("""
-1. Fit a min–max scaler to **4,063** common training closes, from 17 September 2007 to 11 March 2024.
-2. Train DDPG for **5,000** steps. The environment multiplies simulated wealth by the weighted scaled price level. This can shrink the reward toward zero.
-3. Reset to the first training row and predict once. Use the raw action as constant coefficients on test closing prices.
-4. Match **487** closes with the NIFTY 50. Compare the resulting **486** returns with both benchmarks.
-""")
-    st.info("This tests one fixed portfolio. A test of repeated policy decisions would need "
-            "new observations and actions during the test window.")
-    st.download_button("Download the research brief", (ROOT / "reports/DDPG-Study.pdf").read_bytes(),
-                       file_name="DDPG-Study.pdf", mime="application/pdf")
-    with st.expander("Training statistics"):
-        st.caption("Annualized open-to-close changes. These exclude overnight moves.")
-        st.dataframe(study.training.style.format(precision=2), width="stretch")
-    with st.expander("Configuration and package versions"):
-        st.json(study.config)
-    with st.expander("QuantStats details"):
-        st.code((RESULTS / "quantstats/metrics.txt").read_text(), language="text")
-
+        tooltip=[alt.Tooltip("execution_date:T", title="Trade"), "Stock:N",
+                 alt.Tooltip("Weight:Q", format=".2%")])
+    st.altair_chart(area.properties(height=290), width="stretch", theme=None)
+    st.dataframe(w.sort_index(ascending=False).style.format("{:.2%}"), height=210, width="stretch")
+    st.download_button("Download order history", ledger.to_csv(), f"{selected}-orders.csv", "text/csv")
+with checks:
+    window = st.selectbox("Evaluation period", WINDOWS, index=2,
+                          format_func=lambda v: dict(zip(WINDOWS, ["2018–2020", "2021–11 Mar 2024",
+                                                                  "12 Mar 2024–27 Feb 2026"]))[v])
+    st.subheader("Combined portfolios")
+    st.dataframe(metrics(read_curve(window=window)).round(3), width="stretch")
+    seeds = pd.read_csv(RESULTS/"individual_seeds.csv")
+    st.subheader("Individual seed returns (%)")
+    st.dataframe(seeds[seeds.window == window].pivot(index="seed", columns="strategy", values=RETURN)
+                 .round(3), width="stretch")
+    st.caption("Each seed trades its own account. The combined portfolio averages proposed weights "
+               "on a shared account before trading.")
+    st.subheader("Historical cost sensitivity")
+    st.write("Cumulative return (%) for the March 2024–February 2026 trades. "
+             "The assumed fee applies per unit of stock bought or sold.")
+    costs = pd.read_csv(RESULTS/"cost_sensitivity.csv", index_col=0)
+    costs.columns = [f"{float(c):g} bps" for c in costs]
+    st.dataframe(costs.round(3), width="stretch")
+with files:
+    st.subheader("Reproduce the study")
+    st.write("Each model uses prices through the previous close, then targets the following close. "
+             "The simulator charges 10 basis points on purchases and sales. "
+             "Each of 27 fits uses 50,000 transitions on the training history available at its cutoff.")
+    for title, path, mime in [
+        ("Research brief", ROOT/"reports/Weekly-Study.pdf", "application/pdf"),
+        ("Interview guide", ROOT/"reports/Interview-Guide.pdf", "application/pdf"),
+        ("Run notebook", next((ROOT/"notebooks").glob("Dynamic*.ipynb")), "application/x-ipynb+json"),
+        ("Full results and 27 models", RESULTS/"weekly_allocation_results.zip", "application/zip"),
+    ]:
+        st.download_button(f"Download {title.lower()}", path.read_bytes(), path.name, mime)
+    with st.expander("Settings and library versions"):
+        st.json(json.loads((RESULTS/"settings.json").read_bytes()))
 st.divider()
-st.caption("Historical research · One selection of stocks, one seed and one split · No trading costs modeled")
+st.caption("Historical analysis · The final period was previously inspected. "
+           "The study does not establish future performance.")

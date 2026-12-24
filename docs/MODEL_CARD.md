@@ -1,39 +1,43 @@
-# Model card · Five-stock DDPG
+# Model card · Weekly equity allocation
 
-[Overview](../README.md) · [Checkpoint](../results/ddpg_five_stocks.zip) · [Run configuration](../results/run_config.json)
+[Research report](REPORT.md) · [Settings](../results/settings.json) · [Model archive](../results/weekly_allocation_results.zip) · [Executed notebook](../notebooks/Executed.ipynb)
 
 ## Intended use
 
-This checkpoint supports research on continuous actions and the consequences of portfolio construction choices. The experiment used a historical sample, one seed and a fixed decision for evaluation. It provides no live trading signal or position-sizing recommendation.
+Compare weekly long-only portfolio construction methods for five selected NSE companies. The study uses historical adjusted prices, fractional shares and a simplified cost model. The checkpoints are research artifacts. They provide no live execution guarantees.
 
-## Model interface
+## Contract
 
-| Property | Saved configuration |
+| Element | Value |
 |---|---|
-| Algorithm | Stable-Baselines3 2.7.1 DDPG, PyTorch, CPU, MLP policy |
-| Input | 10 values. Five min–max scaled adjusted closes, then five current allocations |
-| Output | Five continuous values in [0, 1] before portfolio normalization |
 | Ticker order | RELIANCE.NS, HDFCBANK.NS, INFY.NS, SUNPHARMA.NS, ITC.NS |
-| Actor hidden units | 128, 128 |
-| Critic hidden units | 400, 300. One critic |
-| Optimizer settings | Learning rate 0.001, batch size 256 |
-| Replay and targets | Capacity 1,000,000 transitions, 100 learning-start steps, discount 0.99, target coefficient 0.005 |
-| Exploration | Gaussian action noise with initial standard deviation 0.1 |
-| Training | Seed 42, 5,000 environment steps, initial balance 10,000 |
-| Evaluation | One deterministic prediction after resetting the simulator to the first training observation |
+| Observation | 30 float32 values supplied through the previous observed close |
+| First 20 | Five log changes per horizon, in horizon order 1, 5, 21 and 63 sessions, then ticker order within each horizon |
+| Next five | Rolling 21-session sample volatility of daily log changes by ticker |
+| Last five | Portfolio weights after drift through the signal close, initially zeros for cash |
+| Scaling | Divide log changes by 0.02 times the square root of the horizon and volatility by 0.02, then apply tanh. Leave current weights in fractions. |
+| Action | Five continuous scores bounded by −1 and +1 |
+| Transformation | Exponentiate twice each score, scale proportionally to a total of one and cap targets at 0.30. Cell 06 implements the constrained mapping. |
+| Objective | Maximize discounted rewards equal to 100 times the log of each net holding-period growth factor |
+| Inference | Use deterministic actions. Convert each seed’s output to weights separately and average the three targets before execution. |
 
-The wrapper updates its stored noise setting after learning. There is no gradual decay during the recorded 5,000-step call. PPO appears in the wrapper as an unused alternative.
+The next observation uses holdings drifted to the session before the next execution. A previous target can exceed 30% after drift. The order quantities use contemporaneous execution prices to achieve the percentages that were determined earlier. This assumes a close-price execution mechanism with fractional trading.
 
-## Inputs and outcomes
+## Training specification
 
-The training set covers 4,063 shared trading dates from 17 September 2007 to 11 March 2024. At reset, allocations are 20% each. The initial observation and the checkpoint produced the raw vector in [Cell 32](../notebooks/Executed.ipynb). The portfolio began with 99.8374% of its value in Infosys, lost 14.37% and reached a maximum drawdown of 34.28%. The benchmarks both finished above their starting values.
+All 27 CPU fits use Stable-Baselines3 2.7.1 with PyTorch 2.8.0, Gymnasium 1.2.3, two 64-unit hidden layers, learning rate 0.0003, discount 0.99, 50,000 transitions and ten vectorized environments. Each environment draws a contiguous 104-week segment from the available training calendar. Seeds are 42, 73 and 101. These overlapping samples reuse the same price history.
 
-## Deployment limits
+| Model | Training details |
+|---|---|
+| DDPG | One critic, deterministic actor, Gaussian exploration with standard deviation 0.15 |
+| SAC | Two critics, stochastic actor, automatic entropy tuning |
+| DDPG and SAC | Replay capacity 50,000, warm-up 500 transitions, minibatches of 128, target coefficient 0.005, one gradient update for every ten collected transitions after warm-up |
+| PPO | Rollouts of 100 steps across ten environments, batch size 250, up to five epochs, GAE coefficient 0.95, clip 0.2, target KL 0.03 |
 
-- The simulator rewards changes in wealth computed from current scaled price levels. Its wealth multiplier cannot exceed one in exact arithmetic.
-- The test uses fixed coefficients on adjusted closes. Exposure drifts as prices change.
-- Five stocks selected after the historical period introduce selection and survivorship risk. The protocol omits fees, taxes, slippage and market impact.
-- The checkpoint omits the original fitted scaler and raw Yahoo history. A replay requires the source observations in the same order and scale. Archive those inputs in future runs.
-- Stable-Baselines3 archives can contain serialized Python objects. Only load a trusted checkpoint in a controlled environment. The offline audit reads metadata without executing the policy.
+This comparison fixes transitions and input data. The methods have different optimization workloads. The replay buffer is not part of the inference checkpoint.
 
-See the [technical report](REPORT.md) for the reward equations, benchmark assumptions and proposed follow-up experiments.
+## Limits and safety
+
+The universe is retrospective. The periods share training data, the historical comparison was previously reviewed, and costs exclude taxes, liquidity constraints and nonlinear price impact. Individual DDPG performance ranged from −11.70% to +7.42% in the last window. Averaging weights reduces dependence on a particular initialization without eliminating uncertainty.
+
+Only load checkpoints from trusted sources. Stable-Baselines3 model archives can contain serialized Python objects. The dashboard reads the CSVs and the verifier checks checkpoint metadata without deserializing weights. The notebook loads only checkpoints it created in its own training session.

@@ -1,31 +1,16 @@
-# Portfolio and résumé language
+# Résumé and project summary
 
-## Project title
-
-**Dynamic Asset Allocation with Deep Reinforcement Learning**
-
-Python, PyTorch, Stable-Baselines3, Gym, pandas, QuantStats, Streamlit
+[Interview guide](INTERVIEW.md) · [Results](../results/performance.csv) · [Methodology](REPORT.md)
 
 ## Two résumé bullets
 
-- Trained a DDPG actor–critic on 4,063 shared trading sessions across five NSE stocks and compared a fixed-action portfolio with the NIFTY 50 and an equal-weight benchmark over 486 return intervals.
-- Built an offline dashboard and verification suite that reproduced 12 performance metrics, identified 99.84% starting exposure to Infosys and traced a 34.28% maximum drawdown to its peak and trough.
+- Built a weekly portfolio simulator for five NSE equities in Python, Gymnasium and Stable-Baselines3. Trained DDPG, SAC and PPO across three seeds and three expanding windows for 27 fits and 1.35 million environment transitions.
+- Reconstructed 5,978 portfolio records to verify holdings, transaction costs and drawdowns. PPO returned 6.92% after fees over 486 historical returns, ahead of weekly equal weights by 4.75 percentage points and behind the NIFTY 50 by 5.81 points.
 
-## Short alternative
+## Short portfolio description
 
-Evaluated a five-stock DDPG portfolio against two benchmarks, diagnosed extreme concentration and documented a reward-design limitation that can suppress the training signal.
+I investigated how portfolio accounting changes a reinforcement learning experiment. I replaced a reward based on scaled prices with net holding-period returns, separated signal and execution dates, capped target exposures and compared three allocation policies against simple benchmarks. An offline dashboard shows how results changed by seed, period and fee assumption.
 
-## Portfolio description
+## Claims to keep precise
 
-A five-stock strategy can behave like a single position. In this experiment, Infosys accounted for 99.84% of initial value. The portfolio gained 20.18% in the 2024 portion of the test and finished the full period down 14.37%, versus a 12.73% gain for the NIFTY 50. The project includes the trained checkpoint, both notebooks, an interactive comparison and a reproducible analysis of why the training and testing calculations differ.
-
-## Evidence for each claim
-
-| Claim | Where to verify it |
-|---|---|
-| Training size and policy | [Executed notebook](../notebooks/Executed.ipynb), Cells 22, 29–32 |
-| Concentration | [Allocation CSV](../results/allocation.csv), starting value column |
-| Comparison and risk | [Summary CSV](../results/performance.csv) and [return history](../results/returns.csv) |
-| Audit and drawdown | [Verification](AUDIT.md) and [metric code](../portfolio/analysis.py) |
-
-Keep the scope explicit. The test held one action fixed. The evidence does not support claims of daily test-time rebalancing, index outperformance, live trading or risk-adjusted reward optimization.
+The 1.35 million transitions involve repeated sampling of historical data. The comparison covers one retrospectively selected universe and an already examined final window. The reported returns are cumulative and the NIFTY 50 is a price index. The evidence supports a historical comparison only.

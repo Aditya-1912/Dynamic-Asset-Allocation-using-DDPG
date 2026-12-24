@@ -19,5 +19,8 @@ ddpg_results/
 *.joblib
 *.log
 
-!results/ddpg_five_stocks.zip
-!results/ddpg_results.zip
+!results/weekly_allocation_results.zip
+!archive/ddpg/results/*.zip
+!archive/fixed-action/ddpg_sac_ppo_results.zip
+weekly_allocation_results/
+quick_check_results/

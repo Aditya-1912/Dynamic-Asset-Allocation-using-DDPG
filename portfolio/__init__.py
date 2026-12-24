@@ -1,1 +1,1 @@
-"""Offline analysis of the five-stock DDPG experiment."""
+"""Offline analytics for the weekly five-stock comparison."""
