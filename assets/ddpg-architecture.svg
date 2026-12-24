@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="470" viewBox="0 0 1040 470" role="img" aria-labelledby="title desc">
+<title id="title">DDPG actor and critic networks</title>
+<desc id="desc">The actor maps ten observations through layers of 128 and 128 units to five actions. The critic takes the observation and five actions through 400 and 300 units to produce one Q estimate.</desc>
+<defs>
+  <marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7 Z" fill="#587389"/></marker>
+</defs>
+<g font-family="Arial, Helvetica, sans-serif">
+<rect width="1040" height="470" rx="14" fill="#F3F7FA"/>
+<text x="32" y="45" font-size="30" font-weight="700" fill="#14324B" text-anchor="start">Inside the DDPG policy</text>
+<text x="1004" y="44" font-size="17" font-weight="400" fill="#486178" text-anchor="end">Stable-Baselines3  2.7.1     /     PyTorch</text>
+<text x="32" y="92" font-size="18" font-weight="700" fill="#00675E" text-anchor="start">ACTOR</text>
+<text x="142" y="92" font-size="19" font-weight="400" fill="#486178" text-anchor="start">Which action should the policy take?</text>
+<rect x="32" y="112" width="226" height="92" rx="9" fill="#FFFFFF" stroke="#B7CBD7" stroke-width="1.5"/>
+<text x="145" y="150" font-size="24" font-weight="700" fill="#00675E" text-anchor="middle">10 inputs</text>
+<text x="145" y="180" font-size="18" font-weight="400" fill="#486178" text-anchor="middle">5 prices + 5 weights</text>
+<rect x="332" y="112" width="160" height="92" rx="9" fill="#DDF2EC" stroke="#DDF2EC" stroke-width="1.5"/>
+<text x="412" y="150" font-size="24" font-weight="700" fill="#00675E" text-anchor="middle">128 units</text>
+<text x="412" y="180" font-size="18" font-weight="400" fill="#486178" text-anchor="middle">ReLU</text>
+<rect x="564" y="112" width="160" height="92" rx="9" fill="#DDF2EC" stroke="#DDF2EC" stroke-width="1.5"/>
+<text x="644" y="150" font-size="24" font-weight="700" fill="#00675E" text-anchor="middle">128 units</text>
+<text x="644" y="180" font-size="18" font-weight="400" fill="#486178" text-anchor="middle">ReLU</text>
+<rect x="796" y="112" width="212" height="92" rx="9" fill="#00675E" stroke="#00675E" stroke-width="1.5"/>
+<text x="902" y="150" font-size="24" font-weight="700" fill="#FFFFFF" text-anchor="middle">5 outputs</text>
+<text x="902" y="180" font-size="18" font-weight="400" fill="#FFFFFF" text-anchor="middle">Action components</text>
+<path d="M266 158 H321" stroke="#587389" stroke-width="2.5" marker-end="url(#arrow)"/>
+<path d="M500 158 H553" stroke="#587389" stroke-width="2.5" marker-end="url(#arrow)"/>
+<path d="M732 158 H785" stroke="#587389" stroke-width="2.5" marker-end="url(#arrow)"/>
+<text x="32" y="262" font-size="18" font-weight="700" fill="#14324B" text-anchor="start">CRITIC</text>
+<text x="142" y="262" font-size="19" font-weight="400" fill="#486178" text-anchor="start">What is the expected discounted reward?</text>
+<rect x="32" y="282" width="226" height="92" rx="9" fill="#FFFFFF" stroke="#B7CBD7" stroke-width="1.5"/>
+<text x="145" y="320" font-size="24" font-weight="700" fill="#14324B" text-anchor="middle">15 inputs</text>
+<text x="145" y="350" font-size="18" font-weight="400" fill="#486178" text-anchor="middle">10 state + 5 action</text>
+<rect x="332" y="282" width="160" height="92" rx="9" fill="#E0EBF7" stroke="#E0EBF7" stroke-width="1.5"/>
+<text x="412" y="320" font-size="24" font-weight="700" fill="#14324B" text-anchor="middle">400 units</text>
+<text x="412" y="350" font-size="18" font-weight="400" fill="#486178" text-anchor="middle">ReLU</text>
+<rect x="564" y="282" width="160" height="92" rx="9" fill="#E0EBF7" stroke="#E0EBF7" stroke-width="1.5"/>
+<text x="644" y="320" font-size="24" font-weight="700" fill="#14324B" text-anchor="middle">300 units</text>
+<text x="644" y="350" font-size="18" font-weight="400" fill="#486178" text-anchor="middle">ReLU</text>
+<rect x="796" y="282" width="212" height="92" rx="9" fill="#14324B" stroke="#14324B" stroke-width="1.5"/>
+<text x="902" y="320" font-size="24" font-weight="700" fill="#FFFFFF" text-anchor="middle">1 output</text>
+<text x="902" y="350" font-size="18" font-weight="400" fill="#FFFFFF" text-anchor="middle">Action value Q</text>
+<path d="M266 328 H321" stroke="#587389" stroke-width="2.5" marker-end="url(#arrow)"/>
+<path d="M500 328 H553" stroke="#587389" stroke-width="2.5" marker-end="url(#arrow)"/>
+<path d="M732 328 H785" stroke="#587389" stroke-width="2.5" marker-end="url(#arrow)"/>
+<path d="M32 401 H1008" stroke="#C5D5DF" stroke-width="1.5"/>
+<text x="32" y="440" font-size="18" font-weight="700" fill="#14324B" text-anchor="start">Target networks</text>
+<text x="204" y="440" font-size="18" font-weight="400" fill="#486178" text-anchor="start">A slowly updated copy of each network supplies the next-step value for training.</text>
+</g>
+</svg>

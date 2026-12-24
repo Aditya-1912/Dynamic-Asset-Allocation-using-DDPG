@@ -1,0 +1,205 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="640" viewBox="0 0 1040 640" role="img" aria-labelledby="title desc">
+<title id="title">Monthly returns by portfolio</title>
+<desc id="desc">Daily returns compounded for each of the 24 observed months. DDPG led both benchmarks in eleven months. July 2024 was its best month and February 2026 its worst.</desc>
+<g font-family="Arial, Helvetica, sans-serif" fill="#14324B">
+<rect x="0" y="0" width="1040" height="640" rx="14" fill="#F4F7FA"/>
+<text x="30" y="44" font-size="29" font-weight="700" fill="#14324B" text-anchor="start">Monthly returns by portfolio</text>
+<text x="30" y="74" font-size="18" font-weight="400" fill="#486178" text-anchor="start">Compounded on common trading dates  ·  All values in %</text>
+<rect x="704" y="30" width="29" height="15" rx="2" fill="#89310F"/>
+<rect x="734" y="30" width="29" height="15" rx="2" fill="#B85222"/>
+<rect x="764" y="30" width="29" height="15" rx="2" fill="#F4A46F"/>
+<rect x="794" y="30" width="29" height="15" rx="2" fill="#F9D2BA"/>
+<rect x="824" y="30" width="29" height="15" rx="2" fill="#FCECE3"/>
+<rect x="854" y="30" width="29" height="15" rx="2" fill="#DDF1EC"/>
+<rect x="884" y="30" width="29" height="15" rx="2" fill="#A8DFD1"/>
+<rect x="914" y="30" width="29" height="15" rx="2" fill="#55B4A3"/>
+<rect x="944" y="30" width="29" height="15" rx="2" fill="#09796B"/>
+<rect x="974" y="30" width="29" height="15" rx="2" fill="#00534B"/>
+<text x="704" y="68" font-size="15" font-weight="400" fill="#486178" text-anchor="start">−15 or less</text>
+<text x="854" y="68" font-size="15" font-weight="400" fill="#486178" text-anchor="middle">0</text>
+<text x="1003" y="68" font-size="15" font-weight="400" fill="#486178" text-anchor="end">+15 or more</text>
+<rect x="24" y="98" width="480" height="476" rx="8" fill="#FFFFFF"/>
+<rect x="24" y="98" width="480" height="39" rx="7" fill="#14324B"/>
+<rect x="24" y="126" width="480" height="11" rx="0" fill="#14324B"/>
+<text x="38" y="124" font-size="17" font-weight="700" fill="#FFFFFF" text-anchor="start">Month</text>
+<text x="201" y="124" font-size="17" font-weight="700" fill="#FFFFFF" text-anchor="middle">DDPG</text>
+<text x="321" y="124" font-size="17" font-weight="700" fill="#FFFFFF" text-anchor="middle">NIFTY 50</text>
+<text x="441" y="124" font-size="17" font-weight="700" fill="#FFFFFF" text-anchor="middle">Equal weight</text>
+<text x="38" y="164" font-size="17" font-weight="400" fill="#14324B" text-anchor="start">Mar 2024*</text>
+<rect x="143" y="141" width="116" height="32" rx="3" fill="#F4A46F"/>
+<text x="201" y="164" font-size="18" font-weight="700" fill="#14324B" text-anchor="middle">−7.11</text>
+<rect x="263" y="141" width="116" height="32" rx="3" fill="#FCECE3"/>
+<text x="321" y="164" font-size="18" font-weight="400" fill="#14324B" text-anchor="middle">−0.04</text>
+<rect x="383" y="141" width="116" height="32" rx="3" fill="#DDF1EC"/>
+<text x="441" y="164" font-size="18" font-weight="400" fill="#14324B" text-anchor="middle">+0.20</text>
+<text x="38" y="200" font-size="17" font-weight="400" fill="#14324B" text-anchor="start">Apr 2024</text>
+<rect x="143" y="177" width="116" height="32" rx="3" fill="#F4A46F"/>
+<text x="201" y="200" font-size="18" font-weight="700" fill="#14324B" text-anchor="middle">−5.17</text>
+<rect x="263" y="177" width="116" height="32" rx="3" fill="#DDF1EC"/>
+<text x="321" y="200" font-size="18" font-weight="400" fill="#14324B" text-anchor="middle">+1.24</text>
+<rect x="383" y="177" width="116" height="32" rx="3" fill="#FCECE3"/>
+<text x="441" y="200" font-size="18" font-weight="400" fill="#14324B" text-anchor="middle">−1.36</text>
+<text x="38" y="236" font-size="17" font-weight="400" fill="#14324B" text-anchor="start">May 2024</text>
+<rect x="143" y="213" width="116" height="32" rx="3" fill="#DDF1EC"/>
+<text x="201" y="236" font-size="18" font-weight="700" fill="#14324B" text-anchor="middle">+1.01</text>
+<rect x="263" y="213" width="116" height="32" rx="3" fill="#FCECE3"/>
+<text x="321" y="236" font-size="18" font-weight="400" fill="#14324B" text-anchor="middle">−0.33</text>
+<rect x="383" y="213" width="116" height="32" rx="3" fill="#FCECE3"/>
+<text x="441" y="236" font-size="18" font-weight="400" fill="#14324B" text-anchor="middle">−0.87</text>
+<text x="38" y="272" font-size="17" font-weight="400" fill="#14324B" text-anchor="start">Jun 2024</text>
+<rect x="143" y="249" width="116" height="32" rx="3" fill="#09796B"/>
+<text x="201" y="272" font-size="18" font-weight="700" fill="#FFFFFF" text-anchor="middle">+11.36</text>
+<rect x="263" y="249" width="116" height="32" rx="3" fill="#55B4A3"/>
+<text x="321" y="272" font-size="18" font-weight="400" fill="#14324B" text-anchor="middle">+6.57</text>
+<rect x="383" y="249" width="116" height="32" rx="3" fill="#55B4A3"/>
+<text x="441" y="272" font-size="18" font-weight="400" fill="#14324B" text-anchor="middle">+7.19</text>
+<text x="38" y="308" font-size="17" font-weight="700" fill="#14324B" text-anchor="start">Jul 2024</text>
+<rect x="143" y="285" width="116" height="32" rx="3" fill="#00534B"/>
+<text x="201" y="308" font-size="18" font-weight="700" fill="#FFFFFF" text-anchor="middle">+19.20</text>
+<rect x="263" y="285" width="116" height="32" rx="3" fill="#A8DFD1"/>
+<text x="321" y="308" font-size="18" font-weight="400" fill="#14324B" text-anchor="middle">+3.92</text>
+<rect x="383" y="285" width="116" height="32" rx="3" fill="#55B4A3"/>
+<text x="441" y="308" font-size="18" font-weight="400" fill="#14324B" text-anchor="middle">+7.79</text>
+<text x="38" y="344" font-size="17" font-weight="400" fill="#14324B" text-anchor="start">Aug 2024</text>
+<rect x="143" y="321" width="116" height="32" rx="3" fill="#A8DFD1"/>
+<text x="201" y="344" font-size="18" font-weight="700" fill="#14324B" text-anchor="middle">+4.03</text>
+<rect x="263" y="321" width="116" height="32" rx="3" fill="#DDF1EC"/>
+<text x="321" y="344" font-size="18" font-weight="400" fill="#14324B" text-anchor="middle">+1.14</text>
+<rect x="383" y="321" width="116" height="32" rx="3" fill="#A8DFD1"/>
+<text x="441" y="344" font-size="18" font-weight="400" fill="#14324B" text-anchor="middle">+2.65</text>
+<text x="38" y="380" font-size="17" font-weight="400" fill="#14324B" text-anchor="start">Sep 2024</text>
+<rect x="143" y="357" width="116" height="32" rx="3" fill="#F9D2BA"/>
+<text x="201" y="380" font-size="18" font-weight="700" fill="#14324B" text-anchor="middle">−3.50</text>
+<rect x="263" y="357" width="116" height="32" rx="3" fill="#A8DFD1"/>
+<text x="321" y="380" font-size="18" font-weight="400" fill="#14324B" text-anchor="middle">+2.28</text>
+<rect x="383" y="357" width="116" height="32" rx="3" fill="#DDF1EC"/>
+<text x="441" y="380" font-size="18" font-weight="400" fill="#14324B" text-anchor="middle">+1.86</text>
+<text x="38" y="416" font-size="17" font-weight="400" fill="#14324B" text-anchor="start">Oct 2024</text>
+<rect x="143" y="393" width="116" height="32" rx="3" fill="#F4A46F"/>
+<text x="201" y="416" font-size="18" font-weight="700" fill="#14324B" text-anchor="middle">−5.25</text>
+<rect x="263" y="393" width="116" height="32" rx="3" fill="#F4A46F"/>
+<text x="321" y="416" font-size="18" font-weight="400" fill="#14324B" text-anchor="middle">−6.22</text>
+<rect x="383" y="393" width="116" height="32" rx="3" fill="#F9D2BA"/>
+<text x="441" y="416" font-size="18" font-weight="400" fill="#14324B" text-anchor="middle">−4.75</text>
+<text x="38" y="452" font-size="17" font-weight="400" fill="#14324B" text-anchor="start">Nov 2024</text>
+<rect x="143" y="429" width="116" height="32" rx="3" fill="#55B4A3"/>
+<text x="201" y="452" font-size="18" font-weight="700" fill="#14324B" text-anchor="middle">+5.71</text>
+<rect x="263" y="429" width="116" height="32" rx="3" fill="#FCECE3"/>
+<text x="321" y="452" font-size="18" font-weight="400" fill="#14324B" text-anchor="middle">−0.31</text>
+<rect x="383" y="429" width="116" height="32" rx="3" fill="#DDF1EC"/>
+<text x="441" y="452" font-size="18" font-weight="400" fill="#14324B" text-anchor="middle">+0.10</text>
+<text x="38" y="488" font-size="17" font-weight="400" fill="#14324B" text-anchor="start">Dec 2024</text>
+<rect x="143" y="465" width="116" height="32" rx="3" fill="#DDF1EC"/>
+<text x="201" y="488" font-size="18" font-weight="700" fill="#14324B" text-anchor="middle">+1.18</text>
+<rect x="263" y="465" width="116" height="32" rx="3" fill="#F9D2BA"/>
+<text x="321" y="488" font-size="18" font-weight="400" fill="#14324B" text-anchor="middle">−2.02</text>
+<rect x="383" y="465" width="116" height="32" rx="3" fill="#DDF1EC"/>
+<text x="441" y="488" font-size="18" font-weight="400" fill="#14324B" text-anchor="middle">+0.53</text>
+<text x="38" y="524" font-size="17" font-weight="400" fill="#14324B" text-anchor="start">Jan 2025</text>
+<rect x="143" y="501" width="116" height="32" rx="3" fill="#FCECE3"/>
+<text x="201" y="524" font-size="18" font-weight="700" fill="#14324B" text-anchor="middle">−0.01</text>
+<rect x="263" y="501" width="116" height="32" rx="3" fill="#FCECE3"/>
+<text x="321" y="524" font-size="18" font-weight="400" fill="#14324B" text-anchor="middle">−0.58</text>
+<rect x="383" y="501" width="116" height="32" rx="3" fill="#F9D2BA"/>
+<text x="441" y="524" font-size="18" font-weight="400" fill="#14324B" text-anchor="middle">−2.74</text>
+<text x="38" y="560" font-size="17" font-weight="400" fill="#14324B" text-anchor="start">Feb 2025</text>
+<rect x="143" y="537" width="116" height="32" rx="3" fill="#B85222"/>
+<text x="201" y="560" font-size="18" font-weight="700" fill="#FFFFFF" text-anchor="middle">−10.21</text>
+<rect x="263" y="537" width="116" height="32" rx="3" fill="#F4A46F"/>
+<text x="321" y="560" font-size="18" font-weight="400" fill="#14324B" text-anchor="middle">−5.89</text>
+<rect x="383" y="537" width="116" height="32" rx="3" fill="#F4A46F"/>
+<text x="441" y="560" font-size="18" font-weight="400" fill="#14324B" text-anchor="middle">−6.42</text>
+<rect x="536" y="98" width="480" height="476" rx="8" fill="#FFFFFF"/>
+<rect x="536" y="98" width="480" height="39" rx="7" fill="#14324B"/>
+<rect x="536" y="126" width="480" height="11" rx="0" fill="#14324B"/>
+<text x="550" y="124" font-size="17" font-weight="700" fill="#FFFFFF" text-anchor="start">Month</text>
+<text x="713" y="124" font-size="17" font-weight="700" fill="#FFFFFF" text-anchor="middle">DDPG</text>
+<text x="833" y="124" font-size="17" font-weight="700" fill="#FFFFFF" text-anchor="middle">NIFTY 50</text>
+<text x="953" y="124" font-size="17" font-weight="700" fill="#FFFFFF" text-anchor="middle">Equal weight</text>
+<text x="550" y="164" font-size="17" font-weight="400" fill="#14324B" text-anchor="start">Mar 2025</text>
+<rect x="655" y="141" width="116" height="32" rx="3" fill="#F4A46F"/>
+<text x="713" y="164" font-size="18" font-weight="700" fill="#14324B" text-anchor="middle">−6.92</text>
+<rect x="775" y="141" width="116" height="32" rx="3" fill="#55B4A3"/>
+<text x="833" y="164" font-size="18" font-weight="400" fill="#14324B" text-anchor="middle">+6.30</text>
+<rect x="895" y="141" width="116" height="32" rx="3" fill="#A8DFD1"/>
+<text x="953" y="164" font-size="18" font-weight="400" fill="#14324B" text-anchor="middle">+3.33</text>
+<text x="550" y="200" font-size="17" font-weight="400" fill="#14324B" text-anchor="start">Apr 2025</text>
+<rect x="655" y="177" width="116" height="32" rx="3" fill="#F9D2BA"/>
+<text x="713" y="200" font-size="18" font-weight="700" fill="#14324B" text-anchor="middle">−4.47</text>
+<rect x="775" y="177" width="116" height="32" rx="3" fill="#A8DFD1"/>
+<text x="833" y="200" font-size="18" font-weight="400" fill="#14324B" text-anchor="middle">+3.46</text>
+<rect x="895" y="177" width="116" height="32" rx="3" fill="#A8DFD1"/>
+<text x="953" y="200" font-size="18" font-weight="400" fill="#14324B" text-anchor="middle">+4.03</text>
+<text x="550" y="236" font-size="17" font-weight="400" fill="#14324B" text-anchor="start">May 2025</text>
+<rect x="655" y="213" width="116" height="32" rx="3" fill="#55B4A3"/>
+<text x="713" y="236" font-size="18" font-weight="700" fill="#14324B" text-anchor="middle">+5.63</text>
+<rect x="775" y="213" width="116" height="32" rx="3" fill="#DDF1EC"/>
+<text x="833" y="236" font-size="18" font-weight="400" fill="#14324B" text-anchor="middle">+1.71</text>
+<rect x="895" y="213" width="116" height="32" rx="3" fill="#FCECE3"/>
+<text x="953" y="236" font-size="18" font-weight="400" fill="#14324B" text-anchor="middle">−0.36</text>
+<text x="550" y="272" font-size="17" font-weight="400" fill="#14324B" text-anchor="start">Jun 2025</text>
+<rect x="655" y="249" width="116" height="32" rx="3" fill="#A8DFD1"/>
+<text x="713" y="272" font-size="18" font-weight="700" fill="#14324B" text-anchor="middle">+2.51</text>
+<rect x="775" y="249" width="116" height="32" rx="3" fill="#A8DFD1"/>
+<text x="833" y="272" font-size="18" font-weight="400" fill="#14324B" text-anchor="middle">+3.10</text>
+<rect x="895" y="249" width="116" height="32" rx="3" fill="#A8DFD1"/>
+<text x="953" y="272" font-size="18" font-weight="400" fill="#14324B" text-anchor="middle">+2.33</text>
+<text x="550" y="308" font-size="17" font-weight="400" fill="#14324B" text-anchor="start">Jul 2025</text>
+<rect x="655" y="285" width="116" height="32" rx="3" fill="#F4A46F"/>
+<text x="713" y="308" font-size="18" font-weight="700" fill="#14324B" text-anchor="middle">−5.80</text>
+<rect x="775" y="285" width="116" height="32" rx="3" fill="#F9D2BA"/>
+<text x="833" y="308" font-size="18" font-weight="400" fill="#14324B" text-anchor="middle">−2.93</text>
+<rect x="895" y="285" width="116" height="32" rx="3" fill="#FCECE3"/>
+<text x="953" y="308" font-size="18" font-weight="400" fill="#14324B" text-anchor="middle">−1.92</text>
+<text x="550" y="344" font-size="17" font-weight="400" fill="#14324B" text-anchor="start">Aug 2025</text>
+<rect x="655" y="321" width="116" height="32" rx="3" fill="#F9D2BA"/>
+<text x="713" y="344" font-size="18" font-weight="700" fill="#14324B" text-anchor="middle">−2.61</text>
+<rect x="775" y="321" width="116" height="32" rx="3" fill="#FCECE3"/>
+<text x="833" y="344" font-size="18" font-weight="400" fill="#14324B" text-anchor="middle">−1.38</text>
+<rect x="895" y="321" width="116" height="32" rx="3" fill="#F9D2BA"/>
+<text x="953" y="344" font-size="18" font-weight="400" fill="#14324B" text-anchor="middle">−3.66</text>
+<text x="550" y="380" font-size="17" font-weight="400" fill="#14324B" text-anchor="start">Sep 2025</text>
+<rect x="655" y="357" width="116" height="32" rx="3" fill="#FCECE3"/>
+<text x="713" y="380" font-size="18" font-weight="700" fill="#14324B" text-anchor="middle">−1.89</text>
+<rect x="775" y="357" width="116" height="32" rx="3" fill="#DDF1EC"/>
+<text x="833" y="380" font-size="18" font-weight="400" fill="#14324B" text-anchor="middle">+0.75</text>
+<rect x="895" y="357" width="116" height="32" rx="3" fill="#FCECE3"/>
+<text x="953" y="380" font-size="18" font-weight="400" fill="#14324B" text-anchor="middle">−0.68</text>
+<text x="550" y="416" font-size="17" font-weight="400" fill="#14324B" text-anchor="start">Oct 2025</text>
+<rect x="655" y="393" width="116" height="32" rx="3" fill="#A8DFD1"/>
+<text x="713" y="416" font-size="18" font-weight="700" fill="#14324B" text-anchor="middle">+4.39</text>
+<rect x="775" y="393" width="116" height="32" rx="3" fill="#A8DFD1"/>
+<text x="833" y="416" font-size="18" font-weight="400" fill="#14324B" text-anchor="middle">+4.51</text>
+<rect x="895" y="393" width="116" height="32" rx="3" fill="#55B4A3"/>
+<text x="953" y="416" font-size="18" font-weight="400" fill="#14324B" text-anchor="middle">+5.43</text>
+<text x="550" y="452" font-size="17" font-weight="400" fill="#14324B" text-anchor="start">Nov 2025</text>
+<rect x="655" y="429" width="116" height="32" rx="3" fill="#55B4A3"/>
+<text x="713" y="452" font-size="18" font-weight="700" fill="#14324B" text-anchor="middle">+5.25</text>
+<rect x="775" y="429" width="116" height="32" rx="3" fill="#DDF1EC"/>
+<text x="833" y="452" font-size="18" font-weight="400" fill="#14324B" text-anchor="middle">+1.87</text>
+<rect x="895" y="429" width="116" height="32" rx="3" fill="#A8DFD1"/>
+<text x="953" y="452" font-size="18" font-weight="400" fill="#14324B" text-anchor="middle">+3.25</text>
+<text x="550" y="488" font-size="17" font-weight="400" fill="#14324B" text-anchor="start">Dec 2025</text>
+<rect x="655" y="465" width="116" height="32" rx="3" fill="#A8DFD1"/>
+<text x="713" y="488" font-size="18" font-weight="700" fill="#14324B" text-anchor="middle">+3.54</text>
+<rect x="775" y="465" width="116" height="32" rx="3" fill="#FCECE3"/>
+<text x="833" y="488" font-size="18" font-weight="400" fill="#14324B" text-anchor="middle">−0.28</text>
+<rect x="895" y="465" width="116" height="32" rx="3" fill="#FCECE3"/>
+<text x="953" y="488" font-size="18" font-weight="400" fill="#14324B" text-anchor="middle">−1.03</text>
+<text x="550" y="524" font-size="17" font-weight="400" fill="#14324B" text-anchor="start">Jan 2026</text>
+<rect x="655" y="501" width="116" height="32" rx="3" fill="#DDF1EC"/>
+<text x="713" y="524" font-size="18" font-weight="700" fill="#14324B" text-anchor="middle">+1.56</text>
+<rect x="775" y="501" width="116" height="32" rx="3" fill="#F9D2BA"/>
+<text x="833" y="524" font-size="18" font-weight="400" fill="#14324B" text-anchor="middle">−3.10</text>
+<rect x="895" y="501" width="116" height="32" rx="3" fill="#F4A46F"/>
+<text x="953" y="524" font-size="18" font-weight="400" fill="#14324B" text-anchor="middle">−8.53</text>
+<text x="550" y="560" font-size="17" font-weight="700" fill="#14324B" text-anchor="start">Feb 2026</text>
+<rect x="655" y="537" width="116" height="32" rx="3" fill="#89310F"/>
+<text x="713" y="560" font-size="18" font-weight="700" fill="#FFFFFF" text-anchor="middle">−20.74</text>
+<rect x="775" y="537" width="116" height="32" rx="3" fill="#FCECE3"/>
+<text x="833" y="560" font-size="18" font-weight="400" fill="#14324B" text-anchor="middle">−0.56</text>
+<rect x="895" y="537" width="116" height="32" rx="3" fill="#F9D2BA"/>
+<text x="953" y="560" font-size="18" font-weight="400" fill="#14324B" text-anchor="middle">−3.66</text>
+<text x="30" y="612" font-size="17" font-weight="400" fill="#486178" text-anchor="start">* March 2024 starts at the 12 March close. Each later month starts at the previous month’s last close.</text>
+</g>
+</svg>
